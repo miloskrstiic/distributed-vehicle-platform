@@ -15,3 +15,23 @@ TEST(CommandFreshnessTest, RejectsExpiredCommand) {
 TEST(CommandFreshnessTest, RejectsCommandAtTimeout) {
     EXPECT_FALSE(dvp::isCommandFresh(100ms, 100ms));
 }
+
+TEST(CommandFreshnessTest, AcceptsCommandAtReceipt) {
+    EXPECT_TRUE(dvp::isCommandFresh(0ms, 100ms));
+}
+
+TEST(CommandFreshnessTest, AcceptsCommandJustBeforeTimeout) {
+    EXPECT_TRUE(dvp::isCommandFresh(99ms, 100ms));
+}
+
+TEST(CommandFreshnessTest, RejectsNegativeElapsedTime) {
+    EXPECT_FALSE(dvp::isCommandFresh(-1ms, 100ms));
+}
+
+TEST(CommandFreshnessTest, RejectsZeroTimeoutAtReceipt) {
+    EXPECT_FALSE(dvp::isCommandFresh(0ms, 0ms));
+}
+
+TEST(CommandFreshnessTest, RejectsNegativeTimeout) {
+    EXPECT_FALSE(dvp::isCommandFresh(10ms, -100ms));
+}
