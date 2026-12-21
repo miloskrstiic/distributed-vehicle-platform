@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(
+        DistributedVehiclePlatform
+        VERSION 0.1.0
+        LANGUAGES CXX
+)
+
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_subdirectory(core)
+add_subdirectory(apps/host_demo)
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()

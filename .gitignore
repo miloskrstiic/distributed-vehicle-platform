@@ -1,6 +1,9 @@
 # Prerequisites
 *.d
 
+# CLion configuration
+.idea/
+
 # Compiled Object files
 *.slo
 *.lo
