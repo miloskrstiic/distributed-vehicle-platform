@@ -184,7 +184,7 @@ as Architecture Decision Records (ADRs).
 
 ## 9. Architecture Status
 
-Status: Proposed initial architecture.
+Status: Proposed architecture, revision 1.1. Platform choices and numeric timing targets remain open.
 
 This document will evolve throughout development.
 Implementation-specific decisions must be validated
@@ -207,3 +207,24 @@ during normal operation.
 
 All safety-critical vehicle operations remain independent
 of the backend and network availability.
+
+## 11. Embedded Execution Architecture
+
+Evaluate FreeRTOS and Zephyr after MCU and peripheral selection. The decision must account for toolchain compatibility, CAN/PWM/encoder support, memory footprint, scheduling behavior, and debugging support. Bare-metal execution remains an alternative when justified.
+
+For selected control tasks, document period, deadline, priority, execution budget, and overrun response. Keep interrupt handlers bounded and defer longer processing to tasks. Use bounded queues and explicit ownership of shared state. Evaluate blocking, priority inversion, and resource contention. Derive timeout and scheduling budgets from system requirements and measurements. Do not claim hard real-time guarantees from observed timings alone.
+
+## 12. Hardware and Platform Abstraction
+
+Keep portable core interfaces independent of RTOS headers, Linux APIs, and MCU drivers. Provide platform-specific adapters for time, CAN transport, sensors, motor actuation, and other required hardware interfaces. Host fakes and simulated transports should reuse the same portable logic. Cross-compile embedded targets with the selected toolchain and verify behavior on actual hardware.
+
+Embedded Linux is the preferred gateway direction, pending hardware evaluation. Assess SocketCAN support, compatible CAN hardware, network reconnection, bounded buffering, and process/resource management. The gateway must remain outside the local safety control path. No additional cloud services are required.
+
+## 13. Verification and Performance Architecture
+
+- Use GoogleTest and CTest for deterministic core tests, with CI running clean host builds and tests.
+- Introduce Python test tooling when needed for scenario execution, CAN test traffic, log analysis, and reports. Keep vehicle control in C++.
+- Start integration and SIL testing as soon as components can interact through simulated interfaces. Reuse production logic and controlled time sources.
+- Introduce bench and HIL tests when physical controllers and a safe test setup are available. Use simulated inputs and observed outputs, with independent motor-stop capability. Consolidate advanced scenarios in phase 9.
+- Define timing and performance measurements early, including command latency, task execution time, jitter, missed deadlines, CAN utilization, fault detection and safe-stop times, CPU and RAM. Document measurement endpoints, clock domains, load, build type, hardware/software versions, and sample counts. Use a common timebase or account for clock uncertainty when measuring across ECUs.
+- Retain reproducible scenarios and representative measurements. Compare results before and after optimization, without inferring worst-case guarantees from finite samples.

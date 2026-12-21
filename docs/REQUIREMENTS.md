@@ -1,4 +1,3 @@
-
 # Distributed Vehicle Platform - System Requirements
 
 ## 1. Project Objective
@@ -116,6 +115,8 @@ autonomous vehicle operating in a controlled environment.
 - The simulator shall generate synthetic sensor data.
 - The system shall support software-in-the-loop testing.
 - The simulator shall support fault injection.
+- SIL scenarios shall support repeatable execution with controlled time and inputs where practical.
+- HIL scenarios shall exercise actual controllers against controlled simulated inputs and observed outputs when suitable hardware and a safe setup are available.
 
 ### FR-13: Performance Monitoring
 
@@ -123,7 +124,9 @@ autonomous vehicle operating in a controlled environment.
 - The system shall monitor CAN bus utilization.
 - The system shall monitor ECU resource usage where supported.
 - The system shall measure fault detection response times.
-- Benchmark results shall be reproducible and documented.
+- The system shall measure task execution duration, period jitter, and deadline misses for timing-critical tasks where supported.
+- The system shall measure safe-stop response under defined controlled conditions.
+- Benchmark results shall be reproducible and documented with measurement endpoints, timebase, hardware/software configuration, workload, build mode, and sample counts.
 
 ### FR-14: Black Box and Event Replay
 
@@ -155,7 +158,8 @@ and explicit interfaces.
 ### NFR-02: Portability
 
 Hardware-independent components shall be executable
-on supported host and embedded platforms.
+on supported host and embedded platforms. Hardware-dependent
+operations shall be isolated behind explicit platform interfaces.
 
 ### NFR-03: Reliability
 
@@ -167,8 +171,10 @@ failures, and component restarts in a controlled manner.
 Communication latency, resource usage, and execution
 timing shall be measured and documented.
 
-Specific performance targets will be defined after
-hardware selection and baseline measurements.
+Quantitative timing and resource budgets shall be derived from
+system requirements, selected hardware capabilities, and baseline
+measurements. Cross-node timing measurements shall account for
+sampling and clock uncertainty.
 
 ### NFR-05: Security
 
@@ -186,7 +192,9 @@ and documented architectural boundaries.
 Core functionality shall support automated unit testing.
 
 Communication and ECU interactions shall support
-integration testing.
+integration testing. Verification shall include repeatable fault
+scenarios, SIL and controlled HIL where appropriate. Python tooling
+should support scenario orchestration and analysis when beneficial.
 
 ### NFR-08: Resource Efficiency
 
@@ -206,7 +214,18 @@ normal operation.
 ### NFR-10: Reproducibility
 
 The project shall provide documented build procedures,
-dependency requirements, and test instructions.
+dependency requirements, and test instructions. Automated scenarios
+and benchmark results shall record sufficient setup and configuration
+details for reproduction.
+
+### NFR-11: Timing and Predictability
+
+Timing-critical tasks shall have documented periods, deadlines,
+execution budgets, and overrun behavior. Scheduling and resource
+contention shall be evaluated on the selected platform. Timing
+violations shall be detectable where required by the control and
+safety design. Measured timing evidence shall not be presented as
+a hard real-time guarantee without suitable analysis.
 
 ## 4. Safety Requirements
 
@@ -239,7 +258,8 @@ verification methods:
 - Unit testing
 - Integration testing
 - Simulation
-- Controlled hardware testing
+- Controlled hardware testing, including bench and HIL scenarios
+- Automated scenario execution and recorded benchmark evidence
 - Performance benchmarking
 - Code review
 
@@ -248,7 +268,7 @@ tracked throughout development.
 
 ## 7. Document Status
 
-Status: Initial proposed requirements.
+Status: Proposed requirements, revision 1.1.
 
 Requirements may be refined based on hardware selection,
 technical constraints, and engineering validation.

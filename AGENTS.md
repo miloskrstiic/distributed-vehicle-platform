@@ -91,6 +91,15 @@ without evaluating hardware and toolchain constraints.
 - Never claim that tests passed if they were not executed.
 - Report failing or unavailable tests honestly.
 
+### Embedded timing and validation
+
+- Evaluate RTOS and hardware choices before committing to a platform.
+- Document task periods, priorities, deadlines, bounded queues, and overrun handling when introducing concurrent firmware.
+- Isolate RTOS and Linux-specific APIs from portable core logic.
+- Introduce repeatable integration and SIL scenarios as components become available, and HIL when suitable hardware and a safe test setup exist.
+- Use Python tooling where it simplifies test orchestration and analysis.
+- Record benchmark configuration, measurement endpoints, clock assumptions, workload, and sample counts. Avoid unsupported real-time or safety claims.
+
 ## 8. Build System
 
 - Use CMake for C++ project configuration.
