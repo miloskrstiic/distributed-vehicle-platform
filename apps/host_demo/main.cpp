@@ -1,7 +1,6 @@
 #include <iostream>
 
-int main()
-{
+int main() {
     std::cout << "Distributed Vehicle Platform\n";
     std::cout << "Host environment initialized.\n";
 
