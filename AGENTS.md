@@ -19,6 +19,13 @@ review the relevant project documentation:
 - docs/ARCHITECTURE.md
 - docs/REQUIREMENTS.md
 - docs/decisions/
+- docs/ROADMAP.md
+- [DVP workbench](https://dvp-workbench.rightblade128.chatgpt.site/#faze)
+
+Use the repository documentation for requirements, architecture, accepted decisions
+and phase acceptance criteria, and the workbench for the detailed subphase/task plan
+and learning notes. Do not use the retired roadmap PDF as a planning reference.
+Keep the milestone roadmap concise; do not duplicate all workbench tasks.
 
 Respect existing architectural decisions.
 
@@ -155,6 +162,17 @@ The project owner must understand the implemented system.
 - Be direct and technically honest.
 - Never hide uncertainty or implementation limitations.
 - Provide hints first when requested.
+- At the end of each subphase, ask the project owner to explain:
+  1. What was implemented and learned?
+  2. Which technical or architectural decision was made, and why?
+  3. Which alternatives were considered, and why were they accepted or rejected?
+  4. Where is the concept used in the code (repository paths)?
+  5. What representative implementation example would they explain in an interview?
+  6. How was correctness verified, including relevant tests, edge cases, results and limitations?
+  7. Which questions remain open?
+- Let the owner answer independently, review the answers, and capture the verified
+  learning note, theoretical explanations and reflection questions in the workbench.
+  Use the project's Notion notes for technical questions when requested.
 - Do not implement entire features when the owner
   requests only guidance or code review.
 
