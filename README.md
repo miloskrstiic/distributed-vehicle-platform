@@ -39,8 +39,24 @@ The demo prints startup messages. It does not control hardware.
 The first core function, `isCommandFresh`, accepts a command only when
 `0 ms <= elapsed < timeout`. A negative age or nonpositive timeout always fails.
 
-Next is Basic Vehicle & Motor Control. See the [development roadmap](docs/ROADMAP.md)
-for all ten phases, their acceptance criteria and verification steps.
+Basic Vehicle & Motor Control has started with the portable motor command and
+feedback models. See the [development roadmap](docs/ROADMAP.md) for all ten
+phases, their acceptance criteria and verification steps.
+
+### Motor command and feedback
+
+`dvp::MotorCommand::target_rpm` and `dvp::MotorState::measured_rpm` use
+whole RPM at the drive output shaft. A positive value corresponds to forward
+vehicle motion and a negative value corresponds to reverse motion.
+A default command requests zero RPM. A default state has unavailable feedback.
+A measured zero reports zero at the measurement's resolution.
+
+The command receiver supplies inclusive `dvp::MotorCommandLimits`. The interval
+must contain zero and defaults to `[0, 0]`, which permits only a stop request.
+`dvp::isMotorCommandValid` rejects invalid limits and out-of-range commands.
+Command limits do not filter measured speed. This model checks the configured
+command range and represents available feedback without selecting hardware
+limits or implementing actuation.
 
 ## Repository layout
 
@@ -97,8 +113,9 @@ After the test-enabled build, run
 ctest --test-dir build --output-on-failure --no-tests=error
 ```
 
-CTest discovers each GoogleTest case individually. The suite covers receipt,
-valid age, expiration, the exact timeout boundary and invalid durations.
+CTest discovers each GoogleTest case individually. The suite covers command
+freshness, default motor values, inclusive command limits, invalid
+configurations, and the distinction between unavailable and zero feedback.
 
 ## Check formatting and static analysis
 

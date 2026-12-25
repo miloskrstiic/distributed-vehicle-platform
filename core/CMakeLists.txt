@@ -1,5 +1,7 @@
 add_library(dvp_core STATIC
         src/command_freshness.cpp
+        include/dvp/motor_command.hpp
+        src/motor_command.cpp
 )
 
 target_include_directories(dvp_core PUBLIC

@@ -11,6 +11,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(dvp_core_tests
         core_tests.cpp
+        motor_tests.cpp
 )
 
 target_link_libraries(dvp_core_tests PRIVATE

@@ -47,11 +47,11 @@ succeed. The demo also builds with tests disabled.
 
 ## 2. Basic Vehicle & Motor Control
 
-**Planned · FR-01, FR-05, FR-08, FR-13, NFR-11**
+**In progress · FR-01, FR-05, FR-08, FR-13, NFR-11**
 
 Goal: control one motor locally with bounded commands and feedback.
 
-- [ ] **2.1 Command and motor state:** Define units, measurement location, signed
+- [x] **2.1 Command and motor state:** Define units, measurement location, signed
       direction, configurable limits and invalid-input behavior. Model commanded
       and measured speed separately, including unavailable feedback and stopped
       defaults. Verify with host unit tests.
